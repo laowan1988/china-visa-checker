@@ -33,8 +33,8 @@ def judge(name):
         return '仅240小时过境'
     return '需要签证'
 
-tests = ['Japan', 'United States', 'Singapore', 'Thailand',
-         'United Kingdom', 'Nigeria', 'India', 'Russia', 'Mexico']
+tests = ['Japan', 'United States', 'Singapore', 'Thailand', 'United Arab Emirates',
+         'Qatar', 'Uzbekistan', 'United Kingdom', 'Nigeria', 'India', 'Russia', 'Mexico']
 for c in tests:
     print(c.ljust(16), '->', judge(c))
 
