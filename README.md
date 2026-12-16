@@ -24,10 +24,22 @@ Policies change frequently. Always confirm with the official source before trave
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole site — inline CSS and JS, no build step |
+| `index.html` | Home — targets the head term `china visa free`, hosts the checker and the two full lists |
+| `china-visa-free-for-us-citizens/index.html` | Country page (US: no 30-day entry, 240-hour transit only) |
+| `china-visa-free-for-uk-citizens/index.html` | Country page (UK: 30-day visa-free) |
+| `china-visa-free-for-canadians/index.html` | Country page (Canada: 30-day visa-free) |
+| `china-visa-free-for-australians/index.html` | Country page (Australia: 30-day visa-free) |
+| `china-visa-free-for-indians/index.html` | Country page (India: visa required) |
 | `robots.txt` | Crawl rules and sitemap location |
-| `sitemap.xml` | Page index |
+| `sitemap.xml` | Page index (6 URLs) |
 | `check.py` | Validates the country arrays and the decision logic |
+| `build_pages.py` | Regenerates the five country pages from the shared CSS + templates |
+
+### Keyword tree
+
+- head term `china visa free` → `/`
+- second-level terms → `/china-visa-free-for-<passport>-citizens/` (one intent per page)
+- every country page links back to `/` and sideways to the other four; the home page links down to all five
 
 ## Updating the data
 
