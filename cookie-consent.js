@@ -1,6 +1,6 @@
 /* Cookie consent banner — self-injecting, theme-neutral (uses each site's CSS vars).
    Exposes window.CookieConsent = { allowed(), get(), open() }.
-   Ad scripts must only load when CookieConsent.allowed() is true for EEA/UK-style consent. */
+   GA4: reads <meta name="ga4-id" content="G-XXXX"> and loads gtag.js ONLY after "Accept all". */
 (function () {
   var KEY = 'cookie-consent-v1';
   var VERSION = 1;
@@ -14,10 +14,30 @@
     return !!(r && r.choice === 'all');
   }
 
+  function gaId() {
+    var m = document.querySelector('meta[name="ga4-id"]');
+    return (m && m.content) ? m.content.trim() : '';
+  }
+
+  function loadGA() {
+    var id = gaId();
+    if (!id || window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+
   function save(choice) {
     var r = { choice: choice, ts: new Date().toISOString(), v: VERSION };
     try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {}
     try { window.dispatchEvent(new CustomEvent('consentchange', { detail: r })); } catch (e) {}
+    if (choice === 'all') loadGA();
     hide();
   }
 
@@ -61,7 +81,7 @@
       b.innerHTML = ''
         + '<div class="cc-inner">'
         + '<div class="cc-title">Cookies &amp; privacy</div>'
-        + '<p class="cc-text">We use essential cookies to run this site. With your consent, we also use Google and partner cookies to show ads and measure traffic. You can change your choice at any time via &ldquo;Cookie settings&rdquo; in the footer. <a href="/privacy-policy/">Privacy Policy</a></p>'
+        + '<p class="cc-text">We use essential cookies to run this site. With your consent, we also use Google Analytics and partner cookies to measure traffic and show ads. You can change your choice at any time via &ldquo;Cookie settings&rdquo; in the footer. <a href="/privacy-policy/">Privacy Policy</a></p>'
         + '<div class="cc-actions">'
         + '<button type="button" class="cc-accept">Accept all</button>'
         + '<button type="button" class="cc-reject">Reject non-essential</button>'
@@ -96,6 +116,7 @@
   function init() {
     injectCss();
     addFooterButton();
+    if (allowed()) loadGA();
     var r = read();
     if (!r || r.v !== VERSION) show();
   }
