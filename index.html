@@ -342,6 +342,7 @@ var T240 = [
 ];
 
 var MUTUAL = ["Albania","United Arab Emirates","Antigua and Barbuda","Armenia","Azerbaijan","Bahamas","Barbados","Belarus","Bosnia and Herzegovina","Dominica","Fiji","Georgia","Grenada","Kazakhstan","Qatar","Malaysia","Maldives","Mauritius","Micronesia","Samoa","San Marino","Serbia","Seychelles","Singapore","Solomon Islands","Suriname","Thailand","Tonga","Uzbekistan"];
+var HAINAN = ["Austria","Belgium","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland","Monaco","Russia","United Kingdom","Ireland","Cyprus","Bulgaria","Romania","Ukraine","Serbia","Croatia","Bosnia and Herzegovina","Montenegro","North Macedonia","Albania","Belarus","Norway","Moldova","South Korea","Japan","Singapore","Malaysia","Thailand","Kazakhstan","Philippines","Indonesia","Brunei","United Arab Emirates","Qatar","Vietnam","Kyrgyzstan","Laos","Timor-Leste","Nepal","Jordan","United States","Canada","Mexico","Brazil","Argentina","Chile","Trinidad and Tobago","Nicaragua","Bolivia","Guyana","Jamaica","Australia","New Zealand","Papua New Guinea","Cook Islands","Micronesia","Vanuatu","Niue","Nauru","Kiribati","Tunisia","Tanzania","Zambia"];
 
 var sel = document.getElementById('country');
 var res = document.getElementById('result');
@@ -353,6 +354,7 @@ function buildSelect(){
   VF30.forEach(function(r){ all[r[0]] = (all[r[0]]||0) | 1; });
   T240.forEach(function(r){ all[r[0]] = (all[r[0]]||0) | 2; });
   MUTUAL.forEach(function(n){ all[n] = (all[n]||0) | 4; });
+  HAINAN.forEach(function(n){ all[n] = (all[n]||0) | 8; });
   Object.keys(all).sort().forEach(function(n){
     var o = document.createElement('option');
     o.value = n; o.textContent = n; sel.appendChild(o);
@@ -370,10 +372,11 @@ function show(){
     res.className = 'result show no';
     res.innerHTML = '<div class="verdict">You will need a visa</div>'+
       '<p>Your country is not covered by the 30-day visa-free scheme or the 240-hour transit policy. Apply for a visa at a Chinese embassy or consulate before you travel.</p>'+
-      '<ul><li>Some nationalities qualify under bilateral agreements or regional schemes such as Hainan entry — check with your nearest Chinese embassy.</li></ul>';
+      '<ul><li>Some nationalities qualify under bilateral agreements or regional schemes — for example <a href="/hainan-visa-free/">Hainan\'s regional visa-free list</a> (81 countries). Check with your nearest Chinese embassy too.</li></ul>';
     return;
   }
   var vf = inList(VF30, v), t = inList(T240, v), m = MUTUAL.indexOf(v) > -1;
+  var hn = HAINAN.indexOf(v) > -1;
 
   if(vf && t){
     res.className = 'result show ok';
@@ -423,6 +426,17 @@ function show(){
       '</ul>';
     return;
   }
+  if(hn){
+    res.className = 'result show warn';
+    res.innerHTML = '<div class="verdict">Hainan regional visa-free — 30 days</div>'+
+      '<span class="tag">Hainan only</span>'+
+      '<p>Your country is on Hainan\'s regional visa-free list. Enter through Hainan\'s open ports and stay in <b>Hainan province</b> for up to <b>30 days</b> — tourism, business, visits, family visits, exhibitions, medical treatment or sports.</p>'+
+      '<ul><li>Not a nationwide visa-free entry — you cannot travel on to other provinces on this scheme</li>'+
+      '<li>Work, study and news reporting still need a visa</li>'+
+      '<li>Medical treatment in Hainan: stays up to 180 days at designated institutions</li></ul>'+
+      '<p style="margin-top:10px"><a href="/hainan-visa-free/">Hainan visa-free: list &amp; rules →</a></p>';
+    return;
+  }
   res.className = 'result show no';
   res.innerHTML = '<div class="verdict">Visa required</div>'+
     '<p>Your country is not covered by the schemes on this page. Check with your nearest Chinese embassy — bilateral agreements and regional schemes may still apply.</p>';
@@ -432,9 +446,18 @@ function fillTables(){
   document.getElementById('mutualList').textContent = MUTUAL.join(' · ');
 }
 
+function hainanNoteFor(){
+  var v = sel.value;
+  var el = document.getElementById('hainanNote');
+  if(v && HAINAN.indexOf(v) > -1 && v !== '__none__' && !/Hainan regional visa-free/.test(res.textContent||'')){
+    if(!el){ el = document.createElement('p'); el.id = 'hainanNote'; el.style.marginTop = '10px'; res.parentNode.insertBefore(el, res.nextSibling); }
+    el.innerHTML = 'Also eligible for the <a href="/hainan-visa-free/">Hainan regional visa-free scheme</a> — up to 30 days in Hainan province only. <span style="font-size:12px;color:var(--muted)">(A separate scheme from the national ones above.)</span>';
+  } else if(el){ el.remove(); }
+}
+
 buildSelect();
 fillTables();
-sel.addEventListener('change', show);
+sel.addEventListener('change', function(){ show(); hainanNoteFor(); });
 </script>
 
 <script src="/cookie-consent.js" defer></script>
