@@ -106,6 +106,10 @@ footer p{margin-bottom:8px;font-size:13px}
 .rel li{margin:0}
 .rel a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--accent);text-decoration:none;background:var(--card)}
 .rel a:hover{background:#f1efe8}
+.zh{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 10px}
+.scroll table{min-width:720px;margin:0}
+.scroll th:nth-child(4),.scroll td:nth-child(4){white-space:nowrap}
 .disclaimer{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:13px;color:var(--muted);margin-top:16px}
 @media(max-width:680px){h1{font-size:24px}.tool{padding:18px}nav a{margin-left:12px;font-size:13px}}
 </style>
@@ -321,6 +325,7 @@ footer p{margin-bottom:8px;font-size:13px}
     <h3>Scheme guides</h3>
     <ul class="rel">
       <li><a href="/240-hour-visa-free-transit/">240-hour visa-free transit (10 days) — rules &amp; country list</a></li>
+      <li><a href="/china-visa-free-ports/">240-hour transit ports &amp; permitted stay areas — 65 ports, 24 provinces</a></li>
       <li><a href="/30-day-visa-free-china/">30-day visa-free entry — rules &amp; 50-country list</a></li>
       <li><a href="/china-visa-free-2027/">China visa-free in 2027 — is the policy extended?</a></li>
       <li><a href="/hainan-visa-free/">Hainan visa-free entry — 81 countries, 30 days in Hainan</a></li>
@@ -343,7 +348,7 @@ footer p{margin-bottom:8px;font-size:13px}
     <ul>
       <li>Hold a passport valid for at least 3 months</li>
       <li>Hold a confirmed onward ticket to a <b>third country or region</b> — returning to where you came from does not qualify</li>
-      <li>Enter through one of the 65 designated ports</li>
+      <li>Enter through one of the 65 designated ports — <a href="/china-visa-free-ports/">see all 65 ports and the 24 permitted stay areas</a></li>
       <li>Stay: up to 240 hours (10 days) within 24 provinces, municipalities and autonomous regions</li>
       <li>Travel across provincial borders inside the permitted area is allowed; leaving it is not</li>
     </ul>
@@ -525,7 +530,7 @@ window.VISA={"updated":"2026-12-21","schemes":{"vf30":{"days":30,"end":"31 Decem
         '<p>You can pass through China without a visa for up to <b>' + s.t240.hours + ' hours (' + s.t240.days + ' days)</b>, but only if China is a stopover on the way to a <b>third country or region</b>.</p>' +
         '<ul>' +
         '<li>You must hold a confirmed onward ticket with a reserved seat</li>' +
-        '<li>Enter through one of the ' + s.t240.ports + ' designated ports</li>' +
+        '<li>Enter through one of the ' + s.t240.ports + ' <a href="/china-visa-free-ports/">designated ports</a></li>' +
         '<li>Stay within the ' + s.t240.provinces + ' permitted provinces, municipalities and autonomous regions</li>' +
         '<li>Flying in and out of the country you came from does not qualify</li>' +
         '</ul>' +
