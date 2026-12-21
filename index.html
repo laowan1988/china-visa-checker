@@ -16,6 +16,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
 header{border-bottom:1px solid var(--line);background:var(--card)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 20px}
 .brand{font-weight:600;font-size:16px;letter-spacing:-.2px}
+.brand a{color:inherit;text-decoration:none}
 nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
 nav a:hover{color:var(--accent)}
 h1{font-size:31px;line-height:1.25;letter-spacing:-.6px;margin:34px 0 10px;font-weight:600}
@@ -24,8 +25,23 @@ h1{font-size:31px;line-height:1.25;letter-spacing:-.6px;margin:34px 0 10px;font-
 .fresh b{font-weight:600}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px}
 .tool label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
-select{width:100%;padding:13px 14px;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
-select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+select,input[type=text],input[type=date]{width:100%;padding:13px 14px;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+select{cursor:pointer}
+select:focus,input[type=text]:focus,input[type=date]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+input[type=date]{padding:11px 14px}
+.or{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.4px}
+.search-wrap{position:relative}
+.suggest{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.08);list-style:none;padding:4px;z-index:20;max-height:290px;overflow:auto;display:none}
+.suggest.open{display:block}
+.suggest li{padding:9px 12px;border-radius:7px;font-size:15px;color:var(--ink);cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.suggest li.active,.suggest li:hover{background:#f1efe8}
+.suggest li .m{font-size:12px;color:var(--muted);white-space:nowrap}
+.suggest li.empty{color:var(--muted);cursor:default;display:block;font-size:14px}
+.suggest li.empty:hover{background:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.pill{font-family:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .result{margin-top:18px;border-radius:10px;padding:20px;display:none}
 .result.show{display:block}
 .result.ok{background:var(--okbg);border:1px solid #c0dd97}
@@ -36,9 +52,21 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .warn .verdict{color:var(--warn)}
 .no .verdict{color:var(--no)}
 .result p{font-size:14.5px;color:var(--muted);margin-bottom:8px}
+.result a{color:var(--accent)}
 .result ul{font-size:14px;color:var(--muted);padding-left:20px;margin-top:10px}
 .result li{margin-bottom:5px}
 .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;background:rgba(0,0,0,.06);margin-right:6px;margin-bottom:6px}
+.lead-answer{margin-top:18px}
+.calc{margin-top:22px;border-top:1px dashed var(--line);padding-top:20px}
+.calc h3{margin:0 0 4px;font-size:16.5px;font-weight:600}
+.calc-hint{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.calc-row{display:flex;gap:12px;flex-wrap:wrap}
+.calc-row>div{flex:1 1 210px}
+.calc-out{margin-top:14px;background:#f5f4ef;border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:14.5px;color:var(--ink);display:none}
+.calc-out.show{display:block}
+.calc-out b{font-weight:600}
+.calc-out .small{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.calc-out .w{display:block;color:var(--warn);font-size:13px;margin-top:6px}
 section{margin:44px 0}
 h2{font-size:22px;font-weight:600;letter-spacing:-.3px;margin-bottom:12px}
 h3{font-size:16.5px;font-weight:600;margin:20px 0 6px}
@@ -48,17 +76,35 @@ th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
 th{background:#f5f4ef;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
 td{color:var(--ink)}
 .ctr{color:var(--muted);font-size:12.5px}
+.tbl a{color:var(--accent);text-decoration:none}
+.tbl a:hover{text-decoration:underline}
 ul,ol{color:var(--muted);padding-left:22px;margin-bottom:12px}
 li{margin-bottom:6px}
 .faq{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
 .faq h3{margin:0 0 5px;color:var(--ink);font-size:16px}
 .faq p{margin:0;font-size:14.5px}
+.crumbs{font-size:13px;color:var(--muted);margin:22px 0 0}
+.crumbs a{color:var(--accent);text-decoration:none}
+.src{font-size:12.5px;color:var(--muted)}
+.answer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:16px 0}
+.answer p{font-size:16px;color:var(--ink);margin:0}
+.legal{max-width:800px}
+.legal h2{font-size:20px;margin:28px 0 8px}
+.legal h3{font-size:16px;margin:16px 0 4px}
+.legal p,.legal li{font-size:15.5px}
+.legal ul{padding-left:20px;margin-bottom:12px;color:var(--muted)}
+.legal .updated{font-size:13px;color:var(--muted);margin-bottom:18px}
+.legal .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.legal table{font-size:14px}
+.legal a{color:var(--accent)}
+.legal ul.rel{padding-left:0}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 42px;font-size:13px;color:var(--muted)}
 footer a{color:var(--accent);text-decoration:none}
 footer p{margin-bottom:8px;font-size:13px}
+.legal-links a{color:var(--accent);text-decoration:none}
 .rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding:0;list-style:none}
 .rel li{margin:0}
-.rel a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--accent);text-decoration:none}
+.rel a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--accent);text-decoration:none;background:var(--card)}
 .rel a:hover{background:#f1efe8}
 .disclaimer{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:13px;color:var(--muted);margin-top:16px}
 @media(max-width:680px){h1{font-size:24px}.tool{padding:18px}nav a{margin-left:12px;font-size:13px}}
@@ -68,176 +114,217 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <header>
   <div class="wrap">
-    <div class="brand">China Visa-Free Checker</div>
+    <div class="brand"><a href="/">China Visa-Free Checker</a></div>
     <nav>
-      <a href="#checker">Check</a>
-      <a href="#list">Country list</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
+      <a href="/#checker">Check</a>
+      <a href="/#list">Country list</a>
+      <a href="/#how">How it works</a>
+      <a href="/#faq">FAQ</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-
   <h1>Can I enter China without a visa?</h1>
-  <p class="lede">Select your passport country to see whether you qualify for China's 30-day visa-free entry or the 240-hour visa-free transit, and what conditions apply.</p>
+  <p class="lede">Type your passport country to see whether you qualify for China's 30-day visa-free entry or the 240-hour visa-free transit, what conditions apply, and how long you can stay.</p>
 
   <div class="fresh">
-    <div><b>Data current as of 16 December 2026.</b> Policies change frequently and without notice. Always confirm with the National Immigration Administration before booking flights.</div>
+    <div><b>Data current as of 21 December 2026.</b> Policies change frequently and without notice. Always confirm with the National Immigration Administration before booking flights.</div>
   </div>
 
   <div class="tool" id="checker">
-    <label for="country">Your passport country</label>
-    <select id="country">
+    <label for="search">Your passport country</label>
+    <div class="search-wrap">
+      <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing — e.g. Japan, Germany, Nigeria">
+      <ul class="suggest" id="suggest" role="listbox" aria-label="Country suggestions"></ul>
+    </div>
+
+    <div class="or">Popular passports</div>
+    <div class="pills" id="pills">
+      <button type="button" class="pill" data-c="United States">United States</button>
+      <button type="button" class="pill" data-c="United Kingdom">United Kingdom</button>
+      <button type="button" class="pill" data-c="Canada">Canada</button>
+      <button type="button" class="pill" data-c="Australia">Australia</button>
+      <button type="button" class="pill" data-c="India">India</button>
+      <button type="button" class="pill" data-c="Japan">Japan</button>
+    </div>
+
+    <div class="or">…or pick from the full list</div>
+    <select id="country" aria-label="All passport countries">
       <option value="">— Select your country —</option>
     </select>
-    <div class="result" id="result"></div>
+
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <div class="calc" id="calculator">
+      <h3>Stay calculator — how long can I stay?</h3>
+      <p class="calc-hint">Pick your passport and an arrival date to see the latest day you can stay under the visa-free route that applies to you.</p>
+      <div class="calc-row">
+        <div>
+          <label for="calcCountry">Passport</label>
+          <select id="calcCountry" aria-label="Passport for the stay calculator">
+            <option value="">— Select your country —</option>
+          </select>
+        </div>
+        <div>
+          <label for="calcDate">Arrival date in China</label>
+          <input type="date" id="calcDate">
+        </div>
+      </div>
+      <div class="calc-out" id="calcOut" aria-live="polite"></div>
+    </div>
   </div>
+
   <p style="margin-top:14px;font-size:14px;line-height:1.7">Popular passport guides: <a href="/china-visa-free-for-us-citizens/">US citizens — 240-hour transit rules</a> · <a href="/china-visa-free-for-uk-citizens/">UK citizens — 30-day visa-free entry</a> · <a href="/china-visa-free-for-canadians/">Canadian citizens — 30-day visa-free entry</a> · <a href="/china-visa-free-for-australians/">Australian citizens — 30-day visa-free entry</a> · <a href="/china-visa-free-for-indians/">Indian citizens — visa required, what to prepare</a></p>
 
   <section id="list">
     <h2>Which countries can enter China visa-free?</h2>
-    <p>There are two separate schemes. They have different rules, and one does not replace the other.</p>
+    <p>There are two separate national schemes, plus a regional one for Hainan. They have different rules, and one does not replace the other.</p>
 
     <h3>1. 30-day unilateral visa-free entry (50 countries)</h3>
-    <p>For business, tourism, family visits, exchanges or transit. Stay up to 30 days. Valid until 31 December 2028 (Brunei has no end date). <a href="/china-visa-free-2027/">What this means for 2027 travel →</a></p>
-    <table>
-      <thead><tr><th>Country</th><th>Region</th><th>Max stay</th></tr></thead>
-      <tbody>
-        <tr><td>Andorra</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Argentina</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
-        <tr><td>Australia</td><td class="ctr">Oceania</td><td class="ctr">30 days</td></tr>
-        <tr><td>Austria</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Bahrain</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
-        <tr><td>Belgium</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Brazil</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
-        <tr><td>Brunei</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
-        <tr><td>Bulgaria</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Canada</td><td class="ctr">North America</td><td class="ctr">30 days</td></tr>
-        <tr><td>Chile</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
-        <tr><td>Croatia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Cyprus</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Denmark</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Estonia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Finland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>France</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Germany</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Greece</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Hungary</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Iceland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Ireland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Italy</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Japan</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
-        <tr><td>Kuwait</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
-        <tr><td>Latvia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Liechtenstein</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Luxembourg</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Malta</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Monaco</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Montenegro</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Netherlands</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>New Zealand</td><td class="ctr">Oceania</td><td class="ctr">30 days</td></tr>
-        <tr><td>North Macedonia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Norway</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Oman</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
-        <tr><td>Peru</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
-        <tr><td>Poland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Portugal</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Romania</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Russia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Saudi Arabia</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
-        <tr><td>Slovakia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Slovenia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>South Korea</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
-        <tr><td>Spain</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Sweden</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Switzerland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>United Kingdom</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
-        <tr><td>Uruguay</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
-      </tbody>
-    </table>
+    <p>For business, tourism, family visits, exchanges or transit. Stay up to 30 days. Valid until 31 December 2028 (Brunei has no end date). <a href="/30-day-visa-free-china/">Full 30-day visa-free guide →</a> · <a href="/china-visa-free-2027/">What this means for 2027 travel →</a></p>
+<table class="tbl">
+<thead><tr><th>Country</th><th>Region</th><th>Max stay</th></tr></thead>
+<tbody>
+<tr><td>Andorra</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Argentina</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
+<tr><td>Australia</td><td class="ctr">Oceania</td><td class="ctr">30 days</td></tr>
+<tr><td>Austria</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Bahrain</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
+<tr><td>Belgium</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Brazil</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
+<tr><td>Brunei</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
+<tr><td>Bulgaria</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Canada</td><td class="ctr">North America</td><td class="ctr">30 days</td></tr>
+<tr><td>Chile</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
+<tr><td>Croatia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Cyprus</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Denmark</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Estonia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Finland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>France</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Germany</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Greece</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Hungary</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Iceland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Ireland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Italy</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Japan</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
+<tr><td>Kuwait</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
+<tr><td>Latvia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Liechtenstein</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Luxembourg</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Malta</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Monaco</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Montenegro</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Netherlands</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>New Zealand</td><td class="ctr">Oceania</td><td class="ctr">30 days</td></tr>
+<tr><td>North Macedonia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Norway</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Oman</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
+<tr><td>Peru</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
+<tr><td>Poland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Portugal</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Romania</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Russia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Saudi Arabia</td><td class="ctr">Middle East</td><td class="ctr">30 days</td></tr>
+<tr><td>Slovakia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Slovenia</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>South Korea</td><td class="ctr">Asia</td><td class="ctr">30 days</td></tr>
+<tr><td>Spain</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Sweden</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Switzerland</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>United Kingdom</td><td class="ctr">Europe</td><td class="ctr">30 days</td></tr>
+<tr><td>Uruguay</td><td class="ctr">South America</td><td class="ctr">30 days</td></tr>
+</tbody>
+</table>
 
     <h3>2. 240-hour (10-day) visa-free transit (57 countries)</h3>
-    <p>For travellers passing through China to a third country or region. Requires a confirmed onward ticket. Stay up to 240 hours within designated regions.</p>
-    <table>
-      <thead><tr><th>Country</th><th>Region</th><th>Max stay</th></tr></thead>
-      <tbody>
-        <tr><td>Albania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Argentina</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Australia</td><td class="ctr">Oceania</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Austria</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Belarus</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Belgium</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Bosnia and Herzegovina</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Brazil</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Brunei</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Bulgaria</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Canada</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Chile</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Croatia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Cyprus</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Czechia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Denmark</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Estonia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Finland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>France</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Germany</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Greece</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Hungary</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Iceland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Indonesia</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Ireland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Italy</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Japan</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Kyrgyzstan</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Latvia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Lithuania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Luxembourg</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Malta</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Mexico</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Monaco</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Montenegro</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Netherlands</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>New Zealand</td><td class="ctr">Oceania</td><td class="ctr">240 hours</td></tr>
-        <tr><td>North Macedonia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Norway</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Poland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Portugal</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Qatar</td><td class="ctr">Middle East</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Romania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Russia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Serbia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Singapore</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Slovakia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Slovenia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>South Korea</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Spain</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Sweden</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Switzerland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Ukraine</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>United Arab Emirates</td><td class="ctr">Middle East</td><td class="ctr">240 hours</td></tr>
-        <tr><td>United Kingdom</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
-        <tr><td>United States</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
-        <tr><td>Vietnam</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
-      </tbody>
-    </table>
+    <p>For travellers passing through China to a third country or region. Requires a confirmed onward ticket. Stay up to 240 hours within designated regions. <a href="/240-hour-visa-free-transit/">Full 240-hour transit guide →</a></p>
+<table class="tbl">
+<thead><tr><th>Country</th><th>Region</th><th>Max stay</th></tr></thead>
+<tbody>
+<tr><td>Albania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Argentina</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Australia</td><td class="ctr">Oceania</td><td class="ctr">240 hours</td></tr>
+<tr><td>Austria</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Belarus</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Belgium</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Bosnia and Herzegovina</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Brazil</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Brunei</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Bulgaria</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Canada</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Chile</td><td class="ctr">South America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Croatia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Cyprus</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Czechia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Denmark</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Estonia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Finland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>France</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Germany</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Greece</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Hungary</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Iceland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Indonesia</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Ireland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Italy</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Japan</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Kyrgyzstan</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Latvia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Lithuania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Luxembourg</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Malta</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Mexico</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Monaco</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Montenegro</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Netherlands</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>New Zealand</td><td class="ctr">Oceania</td><td class="ctr">240 hours</td></tr>
+<tr><td>North Macedonia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Norway</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Poland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Portugal</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Qatar</td><td class="ctr">Middle East</td><td class="ctr">240 hours</td></tr>
+<tr><td>Romania</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Russia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Serbia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Singapore</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Slovakia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Slovenia</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>South Korea</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+<tr><td>Spain</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Sweden</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Switzerland</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>Ukraine</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>United Arab Emirates</td><td class="ctr">Middle East</td><td class="ctr">240 hours</td></tr>
+<tr><td>United Kingdom</td><td class="ctr">Europe</td><td class="ctr">240 hours</td></tr>
+<tr><td>United States</td><td class="ctr">North America</td><td class="ctr">240 hours</td></tr>
+<tr><td>Vietnam</td><td class="ctr">Asia</td><td class="ctr">240 hours</td></tr>
+</tbody>
+</table>
 
     <h3>Visa-free by mutual agreement</h3>
     <p>China has full mutual visa-exemption agreements with 29 countries. These are independent of the two schemes above, and the permitted stay differs by country — usually 30 days, but 60 or 90 days for some. Check the specific agreement before you travel.</p>
-    <p id="mutualList" class="ctr"></p>
+    <p id="mutualList" class="ctr">Albania · United Arab Emirates · Antigua and Barbuda · Armenia · Azerbaijan · Bahamas · Barbados · Belarus · Bosnia and Herzegovina · Dominica · Fiji · Georgia · Grenada · Kazakhstan · Qatar · Malaysia · Maldives · Mauritius · Micronesia · Samoa · San Marino · Serbia · Seychelles · Singapore · Solomon Islands · Suriname · Thailand · Tonga · Uzbekistan</p>
 
     <h3>Visa-free entry by passport</h3>
     <p>Country-specific guides for the most-searched passports:</p>
     <ul class="rel">
       <li><a href="/china-visa-free-for-us-citizens/">China visa free for US citizens — 240-hour transit rules</a></li>
       <li><a href="/china-visa-free-for-uk-citizens/">China visa free for UK citizens — 30-day visa-free entry</a></li>
-      <li><a href="/china-visa-free-for-canadians/">China visa free for Canadian citizens — 30-day visa-free entry</a></li>
-      <li><a href="/china-visa-free-for-australians/">China visa free for Australian citizens — 30-day visa-free entry</a></li>
-      <li><a href="/china-visa-free-for-indians/">China visa free for Indian citizens — visa required, what to prepare</a></li>
+      <li><a href="/china-visa-free-for-canadians/">China visa free for Canadian citizens — 30-day entry</a></li>
+      <li><a href="/china-visa-free-for-australians/">China visa free for Australian citizens — 30-day entry</a></li>
+      <li><a href="/china-visa-free-for-indians/">China visa free for Indian citizens — visa required</a></li>
     </ul>
-    <p style="margin-top:14px"><b>Planning a 2027 trip?</b> <a href="/china-visa-free-2027/">China visa-free in 2027 — is the policy extended? →</a></p>
-    <p style="margin-top:10px"><b>Going to Hainan?</b> Hainan runs its own regional visa-free scheme — 81 countries, up to 30 days, Hainan only (from 18 Dec 2026). <a href="/hainan-visa-free/">See the Hainan list &amp; rules →</a></p>
+
+    <h3>Scheme guides</h3>
+    <ul class="rel">
+      <li><a href="/240-hour-visa-free-transit/">240-hour visa-free transit (10 days) — rules &amp; country list</a></li>
+      <li><a href="/30-day-visa-free-china/">30-day visa-free entry — rules &amp; 50-country list</a></li>
+      <li><a href="/china-visa-free-2027/">China visa-free in 2027 — is the policy extended?</a></li>
+      <li><a href="/hainan-visa-free/">Hainan visa-free entry — 81 countries, 30 days in Hainan</a></li>
+    </ul>
   </section>
 
   <section id="how">
@@ -278,13 +365,18 @@ footer p{margin-bottom:8px;font-size:13px}
     </div>
 
     <div class="faq">
+      <h3>How are the 30 days and the 240 hours counted?</h3>
+      <p>The clock starts at 00:00 on the day after you enter. Arrive on 1 January and your 30th day is 31 January — you can stay until the end of that day. Use the <a href="#calculator">stay calculator</a> above for your own dates.</p>
+    </div>
+
+    <div class="faq">
       <h3>Can I work or study on visa-free entry?</h3>
       <p>No. Work, study, and news reporting require a visa obtained in advance. Visa-free entry covers tourism, business meetings, visiting family or friends, and transit only.</p>
     </div>
 
     <div class="faq">
       <h3>What is the difference between the 30-day scheme and the 240-hour transit?</h3>
-      <p>The 30-day scheme is for visiting China as your destination. The 240-hour transit is for passing through China on the way to a third country — you must hold an onward ticket, and you are limited to designated regions.</p>
+      <p>The 30-day scheme is for visiting China as your destination. The 240-hour transit is for passing through China on the way to a third country — you must hold an onward ticket, and you are limited to designated regions. <a href="/30-day-visa-free-china/">30-day rules</a> · <a href="/240-hour-visa-free-transit/">240-hour transit rules</a></p>
     </div>
 
     <div class="faq">
@@ -303,163 +395,347 @@ footer p{margin-bottom:8px;font-size:13px}
     </div>
   </section>
 
+<script>
+window.VISA={"updated":"2026-12-21","schemes":{"vf30":{"days":30,"end":"31 December 2028","endIso":"2028-12-31","openEnded":["Brunei"]},"t240":{"days":10,"hours":240,"ports":65,"provinces":24},"hainan":{"days":30,"medical":180}},"guides":{"United States":{"href":"/china-visa-free-for-us-citizens/","label":"Full guide for US citizens"},"United Kingdom":{"href":"/china-visa-free-for-uk-citizens/","label":"Full guide for UK citizens"},"Canada":{"href":"/china-visa-free-for-canadians/","label":"Full guide for Canadian citizens"},"Australia":{"href":"/china-visa-free-for-australians/","label":"Full guide for Australian citizens"},"India":{"href":"/china-visa-free-for-indians/","label":"Full guide for Indian citizens"}},"vf30":[["Brunei","Asia"],["France","Europe"],["Germany","Europe"],["Italy","Europe"],["Spain","Europe"],["Netherlands","Europe"],["Switzerland","Europe"],["Ireland","Europe"],["Hungary","Europe"],["Austria","Europe"],["Belgium","Europe"],["Luxembourg","Europe"],["New Zealand","Oceania"],["Australia","Oceania"],["Poland","Europe"],["Portugal","Europe"],["Greece","Europe"],["Cyprus","Europe"],["Slovenia","Europe"],["Slovakia","Europe"],["Norway","Europe"],["Finland","Europe"],["Denmark","Europe"],["Iceland","Europe"],["Andorra","Europe"],["Monaco","Europe"],["Liechtenstein","Europe"],["South Korea","Asia"],["Bulgaria","Europe"],["Romania","Europe"],["Croatia","Europe"],["Montenegro","Europe"],["North Macedonia","Europe"],["Malta","Europe"],["Estonia","Europe"],["Latvia","Europe"],["Japan","Asia"],["Brazil","South America"],["Argentina","South America"],["Chile","South America"],["Peru","South America"],["Uruguay","South America"],["Saudi Arabia","Middle East"],["Oman","Middle East"],["Kuwait","Middle East"],["Bahrain","Middle East"],["Russia","Europe"],["Sweden","Europe"],["Canada","North America"],["United Kingdom","Europe"]],"t240":[["Austria","Europe"],["Belgium","Europe"],["Czechia","Europe"],["Denmark","Europe"],["Estonia","Europe"],["Finland","Europe"],["France","Europe"],["Germany","Europe"],["Greece","Europe"],["Hungary","Europe"],["Iceland","Europe"],["Italy","Europe"],["Latvia","Europe"],["Lithuania","Europe"],["Luxembourg","Europe"],["Malta","Europe"],["Netherlands","Europe"],["Poland","Europe"],["Portugal","Europe"],["Slovakia","Europe"],["Slovenia","Europe"],["Spain","Europe"],["Sweden","Europe"],["Switzerland","Europe"],["Monaco","Europe"],["Russia","Europe"],["United Kingdom","Europe"],["Ireland","Europe"],["Cyprus","Europe"],["Bulgaria","Europe"],["Romania","Europe"],["Ukraine","Europe"],["Serbia","Europe"],["Croatia","Europe"],["Bosnia and Herzegovina","Europe"],["Montenegro","Europe"],["North Macedonia","Europe"],["Albania","Europe"],["Belarus","Europe"],["Norway","Europe"],["United States","North America"],["Canada","North America"],["Brazil","South America"],["Mexico","North America"],["Argentina","South America"],["Chile","South America"],["Australia","Oceania"],["New Zealand","Oceania"],["South Korea","Asia"],["Japan","Asia"],["Singapore","Asia"],["Brunei","Asia"],["United Arab Emirates","Middle East"],["Qatar","Middle East"],["Indonesia","Asia"],["Kyrgyzstan","Asia"],["Vietnam","Asia"]],"mutual":["Albania","United Arab Emirates","Antigua and Barbuda","Armenia","Azerbaijan","Bahamas","Barbados","Belarus","Bosnia and Herzegovina","Dominica","Fiji","Georgia","Grenada","Kazakhstan","Qatar","Malaysia","Maldives","Mauritius","Micronesia","Samoa","San Marino","Serbia","Seychelles","Singapore","Solomon Islands","Suriname","Thailand","Tonga","Uzbekistan"],"hainan":[["Austria","Europe"],["Belgium","Europe"],["Czechia","Europe"],["Denmark","Europe"],["Estonia","Europe"],["Finland","Europe"],["France","Europe"],["Germany","Europe"],["Greece","Europe"],["Hungary","Europe"],["Iceland","Europe"],["Italy","Europe"],["Latvia","Europe"],["Lithuania","Europe"],["Luxembourg","Europe"],["Malta","Europe"],["Netherlands","Europe"],["Poland","Europe"],["Portugal","Europe"],["Slovakia","Europe"],["Slovenia","Europe"],["Spain","Europe"],["Sweden","Europe"],["Switzerland","Europe"],["Monaco","Europe"],["Russia","Europe"],["United Kingdom","Europe"],["Ireland","Europe"],["Cyprus","Europe"],["Bulgaria","Europe"],["Romania","Europe"],["Ukraine","Europe"],["Serbia","Europe"],["Croatia","Europe"],["Bosnia and Herzegovina","Europe"],["Montenegro","Europe"],["North Macedonia","Europe"],["Albania","Europe"],["Belarus","Europe"],["Norway","Europe"],["Moldova","Europe"],["South Korea","Asia"],["Japan","Asia"],["Singapore","Asia"],["Malaysia","Asia"],["Thailand","Asia"],["Kazakhstan","Asia"],["Philippines","Asia"],["Indonesia","Asia"],["Brunei","Asia"],["United Arab Emirates","Asia"],["Qatar","Asia"],["Vietnam","Asia"],["Kyrgyzstan","Asia"],["Laos","Asia"],["Timor-Leste","Asia"],["Nepal","Asia"],["Jordan","Asia"],["United States","Americas"],["Canada","Americas"],["Mexico","Americas"],["Brazil","Americas"],["Argentina","Americas"],["Chile","Americas"],["Trinidad and Tobago","Americas"],["Nicaragua","Americas"],["Bolivia","Americas"],["Guyana","Americas"],["Jamaica","Americas"],["Australia","Oceania"],["New Zealand","Oceania"],["Papua New Guinea","Oceania"],["Cook Islands","Oceania"],["Micronesia","Oceania"],["Vanuatu","Oceania"],["Niue","Oceania"],["Nauru","Oceania"],["Kiribati","Oceania"],["Tunisia","Africa"],["Tanzania","Africa"],["Zambia","Africa"]]};
+(function () {
+  'use strict';
+  var V = window.VISA;
+  var sel = document.getElementById('country');
+  var csel = document.getElementById('calcCountry');
+  var search = document.getElementById('search');
+  var sug = document.getElementById('suggest');
+  var res = document.getElementById('result');
+  var dateEl = document.getElementById('calcDate');
+  var out = document.getElementById('calcOut');
+  var pills = document.getElementById('pills');
+  var state = { country: '' };
+  var DAY = 86400000;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // ---------- lookup table built from the four country lists ----------
+  var ALL = {}, NAMES = [];
+  function add(name, bit, region) {
+    if (!ALL[name]) { ALL[name] = { vf: false, t: false, m: false, h: false }; NAMES.push(name); }
+    ALL[name][bit] = true;
+  }
+  V.vf30.forEach(function (r) { add(r[0], 'vf', r[1]); });
+  V.t240.forEach(function (r) { add(r[0], 't', r[1]); });
+  V.mutual.forEach(function (n) { add(n, 'm'); });
+  V.hainan.forEach(function (r) { add(r[0], 'h', r[1]); });
+  // countries with a full guide but no visa-free route (e.g. India) still need a record,
+  // so they can be picked from the hot buttons, the search box and the list.
+  Object.keys(V.guides || {}).forEach(function (n) { if (!ALL[n]) add(n, 'x'); });
+  NAMES.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+
+  function fillSelect(s) {
+    NAMES.forEach(function (n) {
+      var o = document.createElement('option');
+      o.value = n; o.textContent = n; s.appendChild(o);
+    });
+    var o2 = document.createElement('option');
+    o2.value = '__none__'; o2.textContent = 'My country is not listed'; s.appendChild(o2);
+  }
+  fillSelect(sel); fillSelect(csel);
+
+  function norm(s) {
+    s = s.toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s;
+  }
+  function match(q) {
+    q = norm(q.trim()); if (!q) return [];
+    var starts = [], has = [];
+    NAMES.forEach(function (n) {
+      var x = norm(n);
+      if (x.indexOf(q) === 0) starts.push(n);
+      else if (x.indexOf(q) > -1) has.push(n);
+    });
+    return starts.concat(has).slice(0, 8);
+  }
+  function summary(n) {
+    var r = ALL[n], t = [];
+    if (r.vf) t.push('30 days');
+    if (r.t) t.push('240h transit');
+    if (r.h && !(r.vf && r.t)) t.push('Hainan');
+    if (r.m && !r.vf) t.push('Mutual');
+    if (!r.vf && !r.t && !r.h && !r.m) t.push('Visa');
+    return t.join(' \u00b7 ');
+  }
+
+  // ---------- result ----------
+  var rel = {
+    t240: '<a href="/240-hour-visa-free-transit/">240-hour transit rules &amp; list \u2192</a>',
+    vf30: '<a href="/30-day-visa-free-china/">30-day visa-free rules &amp; list \u2192</a>',
+    hainan: '<a href="/hainan-visa-free/">Hainan visa-free rules &amp; list \u2192</a>'
+  };
+  function guideLine(v) {
+    var g = V.guides && V.guides[v];
+    return g ? '<p style="margin-top:10px"><b><a href="' + g.href + '">' + esc(g.label) + ' \u2192</a></b></p>' : '';
+  }
+  function hainanNote(r) {
+    return r.h ? '<p style="margin-top:10px">Also eligible for the <a href="/hainan-visa-free/">Hainan regional visa-free scheme</a> \u2014 up to ' + V.schemes.hainan.days + ' days in Hainan province only. A separate scheme from the national ones above.</p>' : '';
+  }
+
+  function render(v) {
+    res.className = 'result';
+    if (!v) { res.innerHTML = ''; return; }
+    var s = V.schemes, h;
+    if (v === '__none__') {
+      res.className = 'result show no';
+      res.innerHTML = '<div class="verdict">You will need a visa</div>' +
+        '<p>Your country is not covered by the ' + s.vf30.days + '-day visa-free scheme or the ' + s.t240.hours + '-hour transit policy. Apply for a visa at a Chinese embassy or consulate before you travel.</p>' +
+        '<ul><li>Some nationalities still qualify under bilateral agreements or regional schemes \u2014 for example <a href="/hainan-visa-free/">Hainan\'s regional visa-free list</a>. Check with your nearest Chinese embassy too.</li></ul>';
+      return;
+    }
+    var r = ALL[v]; if (!r) return;
+
+    if (r.vf) {
+      res.className = 'result show ok';
+      res.innerHTML = '<div class="verdict">Visa-free \u2014 ' + s.vf30.days + ' days</div>' +
+        (r.t ? '<span class="tag">30-day entry</span><span class="tag">' + s.t240.hours + '-hour transit also available</span>' : '<span class="tag">30-day entry</span>') +
+        '<p>You can enter China without a visa for business, tourism, family visits, exchange visits or transit, and stay up to <b>' + s.vf30.days + ' days</b>.</p>' +
+        '<ul>' +
+        '<li>Stay counted from 00:00 the day after entry</li>' +
+        '<li>Valid at all ports open to foreigners</li>' +
+        '<li>No advance application, fee or approval letter needed</li>' +
+        '<li>Work, study and news reporting still require a visa</li>' +
+        (r.t ? '<li>You also qualify for ' + s.t240.hours + '-hour transit if you are passing through to a third country</li>' : '') +
+        '</ul>' +
+        (r.m ? '<p style="margin-top:10px">Your country also has a bilateral visa-free agreement with China. Check the specific terms, as the permitted stay may differ.</p>' : '') +
+        hainanNote(r) + guideLine(v) +
+        '<p style="margin-top:10px">' + rel.vf30 + (r.t ? ' \u00b7 ' + rel.t240 : '') + '</p>';
+      return;
+    }
+    if (r.m) {
+      res.className = 'result show ok';
+      res.innerHTML = '<div class="verdict">Visa-free under a bilateral agreement</div>' +
+        '<span class="tag">Mutual agreement</span>' +
+        '<p>China and your country have a mutual visa-exemption agreement, so you can enter without a visa. The permitted stay depends on that agreement \u2014 confirm the exact number of days with your nearest Chinese embassy.</p>' +
+        (r.t ? '<p style="margin-top:10px">You are also eligible for the ' + s.t240.hours + '-hour visa-free transit if you are passing through China to a third country.</p>' : '') +
+        hainanNote(r) + guideLine(v);
+      return;
+    }
+    if (r.t) {
+      res.className = 'result show warn';
+      res.innerHTML = '<div class="verdict">Visa-free transit \u2014 ' + s.t240.hours + ' hours</div>' +
+        '<span class="tag">Transit only</span>' +
+        '<p>You can pass through China without a visa for up to <b>' + s.t240.hours + ' hours (' + s.t240.days + ' days)</b>, but only if China is a stopover on the way to a <b>third country or region</b>.</p>' +
+        '<ul>' +
+        '<li>You must hold a confirmed onward ticket with a reserved seat</li>' +
+        '<li>Enter through one of the ' + s.t240.ports + ' designated ports</li>' +
+        '<li>Stay within the ' + s.t240.provinces + ' permitted provinces, municipalities and autonomous regions</li>' +
+        '<li>Flying in and out of the country you came from does not qualify</li>' +
+        '</ul>' +
+        hainanNote(r) + guideLine(v) +
+        '<p style="margin-top:10px">' + rel.t240 + '</p>';
+      return;
+    }
+    if (r.h) {
+      res.className = 'result show warn';
+      res.innerHTML = '<div class="verdict">Hainan regional visa-free \u2014 ' + s.hainan.days + ' days</div>' +
+        '<span class="tag">Hainan only</span>' +
+        '<p>Your country is on Hainan\'s regional visa-free list. Enter through Hainan\'s open ports and stay in <b>Hainan province</b> for up to <b>' + s.hainan.days + ' days</b> \u2014 tourism, business, visits, family visits, exhibitions, medical treatment or sports.</p>' +
+        '<ul><li>Not a nationwide visa-free entry \u2014 you cannot travel on to other provinces on this scheme</li>' +
+        '<li>Work, study and news reporting still need a visa</li>' +
+        '<li>Medical treatment in Hainan: stays up to ' + s.hainan.medical + ' days at designated institutions</li></ul>' +
+        guideLine(v) +
+        '<p style="margin-top:10px">' + rel.hainan + '</p>';
+      return;
+    }
+    res.className = 'result show no';
+    res.innerHTML = '<div class="verdict">Visa required</div>' +
+      '<p>Your country is not covered by the schemes on this page. Check with your nearest Chinese embassy \u2014 bilateral agreements and regional schemes may still apply.</p>' +
+      guideLine(v);
+  }
+
+  // ---------- stay calculator ----------
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var WDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], t = Date.UTC(y, mo - 1, d), dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+  function fmt(t, withDay) {
+    var d = new Date(t);
+    return (withDay ? WDAYS[d.getUTCDay()] + ' ' : '') + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function todayISO() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function plan(v) {
+    if (v === '__none__') return { type: 'visa', name: 'Your country' };
+    if (!v || !ALL[v]) return null;
+    var r = ALL[v];
+    // same precedence as the result box: 30-day entry -> mutual agreement -> transit -> Hainan
+    if (r.vf) return { type: 'stay', days: V.schemes.vf30.days, scheme: 'vf30', name: v, t: r.t };
+    if (r.m) return { type: 'mutual', name: v, t: r.t, h: r.h };
+    if (r.t) return { type: 'stay', days: V.schemes.t240.days, scheme: 't240', name: v };
+    if (r.h) return { type: 'stay', days: V.schemes.hainan.days, scheme: 'hainan', name: v };
+    return { type: 'visa', name: v };
+  }
+  function renderCalc() {
+    var v = state.country;
+    if (!v) { out.className = 'calc-out'; out.innerHTML = ''; return; }
+    var p = plan(v), h;
+    out.className = 'calc-out show';
+    if (!p) { out.innerHTML = ''; return; }
+    if (p.type === 'visa') {
+      out.innerHTML = '<b>' + esc(p.name) + ':</b> no visa-free stay under these schemes \u2014 you need a visa before travelling.' +
+        '<span class="small">The routes this tool counts are the ' + V.schemes.vf30.days + '-day visa-free entry, the ' + V.schemes.t240.hours + '-hour transit and Hainan\'s regional scheme.</span>';
+      return;
+    }
+    if (p.type === 'mutual') {
+      var extra = '';
+      if (p.t) extra += 'You are also eligible for the ' + V.schemes.t240.hours + '-hour visa-free transit when passing to a third country. ';
+      if (p.h) extra += 'You can also use the Hainan regional visa-free scheme: ' + V.schemes.hainan.days + ' days, Hainan province only. ';
+      out.innerHTML = '<b>' + esc(p.name) + ':</b> your stay is set by the bilateral visa-exemption agreement between China and your country \u2014 there is no single published limit, so confirm the number of days with your nearest Chinese embassy.' +
+        '<span class="small">' + extra + 'This calculator counts the ' + V.schemes.vf30.days + '-day entry, the ' + V.schemes.t240.hours + '-hour transit and the Hainan scheme; the limit under your agreement is separate.</span>';
+      return;
+    }
+    var schemeName = p.scheme === 'vf30' ? p.days + '-day visa-free entry'
+      : p.scheme === 't240' ? V.schemes.t240.hours + '-hour (' + p.days + '-day) visa-free transit'
+      : 'Hainan regional visa-free entry (Hainan only)';
+    var t = parseISO(dateEl.value);
+    if (t === null) {
+      out.innerHTML = '<b>' + esc(p.name) + ':</b> eligible for ' + schemeName + ' \u2014 up to ' + p.days + ' days. Choose an arrival date to see the latest day you can stay.';
+      return;
+    }
+    var start = t + DAY;
+    var leaveBy = t + p.days * DAY;
+    var runsOut = leaveBy + DAY;
+    if (p.scheme === 't240') {
+      h = '<b>' + esc(p.name) + ' \u2014 ' + schemeName + '.</b><br>Arrive on <b>' + fmt(t, true) + '</b>. The ' + V.schemes.t240.hours + '-hour clock starts at 00:00 on ' + fmt(start, true) + ' and runs out at 00:00 on ' + fmt(runsOut, true) + ' \u2014 <b>leave by the end of ' + fmt(leaveBy, true) + '</b>.';
+    } else {
+      h = '<b>' + esc(p.name) + ' \u2014 ' + schemeName + '.</b><br>Arrive on <b>' + fmt(t, true) + '</b>. The count starts at 00:00 on ' + fmt(start, true) + ' (day 1). Day ' + p.days + ' is ' + fmt(leaveBy, true) + ' \u2014 <b>leave by the end of ' + fmt(leaveBy, true) + '</b>.';
+    }
+    var notes = '';
+    if (p.scheme === 'vf30') {
+      var endIso = V.schemes.vf30.endIso, open = V.schemes.vf30.openEnded || [];
+      if (open.indexOf(v) === -1 && t >= parseISO(endIso) + DAY) {
+        notes += '<span class="w">Your arrival date is after ' + V.schemes.vf30.end + ', when the current ' + p.days + '-day arrangement is stated to end. Check whether it has been extended before booking.</span>';
+      }
+    }
+    if (p.scheme === 't240') notes += '<span class="small">Transit only: hold a confirmed onward ticket to a third country or region and enter through a designated port.</span>';
+    if (p.scheme === 'hainan') notes += '<span class="small">Hainan only: you cannot travel on to other provinces on this scheme.</span>';
+    if (t > Date.now() + 365 * DAY) notes += '<span class="w">Your arrival date is more than a year away \u2014 policies can change before then.</span>';
+    out.innerHTML = h + notes + '<span class="small">Counted from 00:00 the day after entry. Border officers decide admission on arrival; this is a planning estimate, not a legal guarantee.</span>';
+  }
+
+  // ---------- state / url ----------
+  function updateURL() {
+    try {
+      var u = new URLSearchParams(location.search);
+      if (state.country) u.set('country', state.country); else u.delete('country');
+      if (dateEl.value) u.set('arrive', dateEl.value); else u.delete('arrive');
+      var q = u.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) {}
+  }
+  function setCountry(v, from) {
+    if (v && v !== '__none__' && !ALL[v]) v = '';
+    state.country = v || '';
+    sel.value = state.country;
+    csel.value = state.country;
+    if (from !== 'search') search.value = (state.country && state.country !== '__none__') ? state.country : '';
+    render(state.country);
+    renderCalc();
+    var bs = pills.querySelectorAll('.pill');
+    for (var i = 0; i < bs.length; i++) bs[i].className = 'pill' + (bs[i].getAttribute('data-c') === state.country ? ' active' : '');
+    updateURL();
+  }
+
+  // ---------- search combobox ----------
+  var cur = [], active = -1;
+  function closeSug() { sug.className = 'suggest'; sug.innerHTML = ''; search.setAttribute('aria-expanded', 'false'); active = -1; cur = []; }
+  function markActive() {
+    var lis = sug.querySelectorAll('li[data-i]');
+    for (var i = 0; i < lis.length; i++) {
+      var on = (+lis[i].getAttribute('data-i')) === active;
+      lis[i].className = on ? 'active' : '';
+      lis[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  function openSug() {
+    var q = search.value;
+    if (!q.trim()) { closeSug(); return; }
+    cur = match(q);
+    if (!cur.length) {
+      sug.innerHTML = '<li class="empty" role="option" aria-disabled="true">No match. Try a shorter spelling, choose \u201cMy country is not listed\u201d in the list below, or browse the A\u2013Z list.</li>';
+      sug.className = 'suggest open'; search.setAttribute('aria-expanded', 'true'); return;
+    }
+    sug.innerHTML = cur.map(function (n, i) {
+      return '<li role="option" data-i="' + i + '" aria-selected="' + (i === active ? 'true' : 'false') + '"' + (i === active ? ' class="active"' : '') + '><span>' + esc(n) + '</span><span class="m">' + summary(n) + '</span></li>';
+    }).join('');
+    sug.className = 'suggest open';
+    search.setAttribute('aria-expanded', 'true');
+  }
+  function pick(n) { search.value = n; closeSug(); setCountry(n, 'search'); }
+
+  search.addEventListener('input', function () { active = -1; openSug(); });
+  search.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp') {
+      if (!cur.length) return;
+      e.preventDefault();
+      active = k === 'ArrowDown' ? (active + 1) % cur.length : (active <= 0 ? cur.length - 1 : active - 1);
+      markActive();
+    } else if (k === 'Enter') {
+      e.preventDefault();
+      if (active >= 0 && cur[active]) { pick(cur[active]); return; }
+      var q = search.value.trim().toLowerCase(), exact = null;
+      for (var i = 0; i < NAMES.length; i++) { if (NAMES[i].toLowerCase() === q) { exact = NAMES[i]; break; } }
+      if (exact) pick(exact);
+      else if (cur.length === 1) pick(cur[0]);
+      else if (cur.length > 1) { active = 0; markActive(); }
+    } else if (k === 'Escape') { closeSug(); }
+  });
+  sug.addEventListener('mousedown', function (e) {
+    var li = e.target;
+    while (li && li !== sug && !li.getAttribute('data-i')) li = li.parentNode;
+    if (li && li !== sug) { e.preventDefault(); pick(cur[+li.getAttribute('data-i')]); }
+  });
+  search.addEventListener('blur', function () { setTimeout(closeSug, 120); });
+  search.addEventListener('focus', function () { search.select(); if (search.value.trim()) openSug(); });
+
+  sel.addEventListener('change', function () { setCountry(sel.value, 'select'); });
+  csel.addEventListener('change', function () { setCountry(csel.value, 'calc'); });
+  dateEl.addEventListener('input', function () { renderCalc(); updateURL(); });
+  dateEl.addEventListener('change', function () { renderCalc(); updateURL(); });
+  pills.addEventListener('click', function (e) {
+    var b = e.target;
+    while (b && b !== pills && !b.getAttribute('data-c')) b = b.parentNode;
+    if (b && b !== pills) setCountry(b.getAttribute('data-c'), 'pill');
+  });
+  document.addEventListener('click', function (e) { if (e.target !== search && !sug.contains(e.target)) closeSug(); });
+
+  // ---------- init from URL (?country=Japan&arrive=2027-01-01) ----------
+  (function init() {
+    var p = null;
+    try { p = new URLSearchParams(location.search); } catch (e) {}
+    var a = p && p.get('arrive');
+    dateEl.value = (a && parseISO(a) !== null) ? a : todayISO();
+    var c = p && p.get('country');
+    if (c && (c === '__none__' || ALL[c])) setCountry(c, 'init');
+    else renderCalc();
+  })();
+})();
+</script>
+
 </main>
 
 <footer>
   <div class="wrap">
-    <p><b>Data source:</b> National Immigration Administration of China (nia.gov.cn) — <a href="https://www.nia.gov.cn/" rel="nofollow noopener" target="_blank">official site</a>. Last verified: 16 December 2026.</p>
+    <p><b>Data source:</b> National Immigration Administration of China (nia.gov.cn) — <a href="https://www.nia.gov.cn/" rel="nofollow noopener" target="_blank">official site</a>. Last verified: 21 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">This site is an independent informational tool and is not affiliated with any government body. Visa and entry rules can change without notice, and border officers have final authority on admission. Always verify with the National Immigration Administration or your nearest Chinese embassy before booking travel. No liability is accepted for decisions made based on this page.</p>
   </div>
 </footer>
-
-<script>
-var VF30 = [
-["Brunei","Asia"],["France","Europe"],["Germany","Europe"],["Italy","Europe"],["Spain","Europe"],
-["Netherlands","Europe"],["Switzerland","Europe"],["Ireland","Europe"],["Hungary","Europe"],["Austria","Europe"],
-["Belgium","Europe"],["Luxembourg","Europe"],["New Zealand","Oceania"],["Australia","Oceania"],["Poland","Europe"],
-["Portugal","Europe"],["Greece","Europe"],["Cyprus","Europe"],["Slovenia","Europe"],["Slovakia","Europe"],
-["Norway","Europe"],["Finland","Europe"],["Denmark","Europe"],["Iceland","Europe"],["Andorra","Europe"],
-["Monaco","Europe"],["Liechtenstein","Europe"],["South Korea","Asia"],["Bulgaria","Europe"],["Romania","Europe"],
-["Croatia","Europe"],["Montenegro","Europe"],["North Macedonia","Europe"],["Malta","Europe"],["Estonia","Europe"],
-["Latvia","Europe"],["Japan","Asia"],["Brazil","South America"],["Argentina","South America"],["Chile","South America"],
-["Peru","South America"],["Uruguay","South America"],["Saudi Arabia","Middle East"],["Oman","Middle East"],["Kuwait","Middle East"],
-["Bahrain","Middle East"],["Russia","Europe"],["Sweden","Europe"],["Canada","North America"],["United Kingdom","Europe"]
-];
-
-var T240 = [
-["Austria","Europe"],["Belgium","Europe"],["Czechia","Europe"],["Denmark","Europe"],["Estonia","Europe"],
-["Finland","Europe"],["France","Europe"],["Germany","Europe"],["Greece","Europe"],["Hungary","Europe"],
-["Iceland","Europe"],["Italy","Europe"],["Latvia","Europe"],["Lithuania","Europe"],["Luxembourg","Europe"],
-["Malta","Europe"],["Netherlands","Europe"],["Poland","Europe"],["Portugal","Europe"],["Slovakia","Europe"],
-["Slovenia","Europe"],["Spain","Europe"],["Sweden","Europe"],["Switzerland","Europe"],["Monaco","Europe"],
-["Russia","Europe"],["United Kingdom","Europe"],["Ireland","Europe"],["Cyprus","Europe"],["Bulgaria","Europe"],
-["Romania","Europe"],["Ukraine","Europe"],["Serbia","Europe"],["Croatia","Europe"],["Bosnia and Herzegovina","Europe"],
-["Montenegro","Europe"],["North Macedonia","Europe"],["Albania","Europe"],["Belarus","Europe"],["Norway","Europe"],
-["United States","North America"],["Canada","North America"],["Brazil","South America"],["Mexico","North America"],
-["Argentina","South America"],["Chile","South America"],["Australia","Oceania"],["New Zealand","Oceania"],
-["South Korea","Asia"],["Japan","Asia"],["Singapore","Asia"],["Brunei","Asia"],["United Arab Emirates","Middle East"],
-["Qatar","Middle East"],["Indonesia","Asia"],["Kyrgyzstan","Asia"],["Vietnam","Asia"]
-];
-
-var MUTUAL = ["Albania","United Arab Emirates","Antigua and Barbuda","Armenia","Azerbaijan","Bahamas","Barbados","Belarus","Bosnia and Herzegovina","Dominica","Fiji","Georgia","Grenada","Kazakhstan","Qatar","Malaysia","Maldives","Mauritius","Micronesia","Samoa","San Marino","Serbia","Seychelles","Singapore","Solomon Islands","Suriname","Thailand","Tonga","Uzbekistan"];
-var HAINAN = ["Austria","Belgium","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland","Monaco","Russia","United Kingdom","Ireland","Cyprus","Bulgaria","Romania","Ukraine","Serbia","Croatia","Bosnia and Herzegovina","Montenegro","North Macedonia","Albania","Belarus","Norway","Moldova","South Korea","Japan","Singapore","Malaysia","Thailand","Kazakhstan","Philippines","Indonesia","Brunei","United Arab Emirates","Qatar","Vietnam","Kyrgyzstan","Laos","Timor-Leste","Nepal","Jordan","United States","Canada","Mexico","Brazil","Argentina","Chile","Trinidad and Tobago","Nicaragua","Bolivia","Guyana","Jamaica","Australia","New Zealand","Papua New Guinea","Cook Islands","Micronesia","Vanuatu","Niue","Nauru","Kiribati","Tunisia","Tanzania","Zambia"];
-
-var sel = document.getElementById('country');
-var res = document.getElementById('result');
-
-function inList(list, name){ for(var i=0;i<list.length;i++){ if(list[i][0]===name) return list[i]; } return null; }
-
-function buildSelect(){
-  var all = {};
-  VF30.forEach(function(r){ all[r[0]] = (all[r[0]]||0) | 1; });
-  T240.forEach(function(r){ all[r[0]] = (all[r[0]]||0) | 2; });
-  MUTUAL.forEach(function(n){ all[n] = (all[n]||0) | 4; });
-  HAINAN.forEach(function(n){ all[n] = (all[n]||0) | 8; });
-  Object.keys(all).sort().forEach(function(n){
-    var o = document.createElement('option');
-    o.value = n; o.textContent = n; sel.appendChild(o);
-  });
-  var other = document.createElement('option');
-  other.value = '__none__'; other.textContent = 'My country is not listed';
-  sel.appendChild(other);
-}
-
-function show(){
-  var v = sel.value;
-  res.className = 'result';
-  if(!v){ return; }
-  if(v === '__none__'){
-    res.className = 'result show no';
-    res.innerHTML = '<div class="verdict">You will need a visa</div>'+
-      '<p>Your country is not covered by the 30-day visa-free scheme or the 240-hour transit policy. Apply for a visa at a Chinese embassy or consulate before you travel.</p>'+
-      '<ul><li>Some nationalities qualify under bilateral agreements or regional schemes — for example <a href="/hainan-visa-free/">Hainan\'s regional visa-free list</a> (81 countries). Check with your nearest Chinese embassy too.</li></ul>';
-    return;
-  }
-  var vf = inList(VF30, v), t = inList(T240, v), m = MUTUAL.indexOf(v) > -1;
-  var hn = HAINAN.indexOf(v) > -1;
-
-  if(vf && t){
-    res.className = 'result show ok';
-    res.innerHTML = '<div class="verdict">Visa-free — 30 days</div>'+
-      '<span class="tag">30-day entry</span><span class="tag">240-hour transit also available</span>'+
-      '<p>You can enter China without a visa for business, tourism, family visits, exchange visits or transit, and stay up to <b>30 days</b>.</p>'+
-      '<ul>'+
-      '<li>Stay counted from 00:00 the day after entry</li>'+
-      '<li>Valid at all ports open to foreigners</li>'+
-      '<li>Work, study and news reporting still require a visa</li>'+
-      '<li>You also qualify for 240-hour transit if you are passing through to a third country</li>'+
-      '</ul>';
-    return;
-  }
-  if(vf){
-    res.className = 'result show ok';
-    res.innerHTML = '<div class="verdict">Visa-free — 30 days</div>'+
-      '<span class="tag">30-day entry</span>'+
-      '<p>You can enter China without a visa for business, tourism, family visits, exchange visits or transit, and stay up to <b>30 days</b>.</p>'+
-      '<ul>'+
-      '<li>Stay counted from 00:00 the day after entry</li>'+
-      '<li>Valid at all ports open to foreigners</li>'+
-      '<li>No advance application, fee or approval letter needed</li>'+
-      '<li>Work, study and news reporting still require a visa</li>'+
-      '</ul>'+
-      (m ? '<p style="margin-top:10px">Your country also has a bilateral visa-free agreement with China. Check the specific terms, as the permitted stay may differ.</p>' : '');
-    return;
-  }
-  if(m){
-    res.className = 'result show ok';
-    res.innerHTML = '<div class="verdict">Visa-free under a bilateral agreement</div>'+
-      '<span class="tag">Mutual agreement</span>'+
-      '<p>China and your country have a mutual visa-exemption agreement, so you can enter without a visa. The permitted stay depends on that agreement — confirm the exact number of days with your nearest Chinese embassy.</p>'+
-      (t ? '<p style="margin-top:10px">You are also eligible for the 240-hour visa-free transit if you are passing through China to a third country.</p>' : '');
-    return;
-  }
-  if(t){
-    res.className = 'result show warn';
-    res.innerHTML = '<div class="verdict">Visa-free transit — 240 hours</div>'+
-      '<span class="tag">Transit only</span>'+
-      '<p>You can pass through China without a visa for up to <b>240 hours (10 days)</b>, but only if China is a stopover on the way to a <b>third country or region</b>.</p>'+
-      '<ul>'+
-      '<li>You must hold a confirmed onward ticket with a reserved seat</li>'+
-      '<li>Enter through one of the 65 designated ports</li>'+
-      '<li>Stay within the 24 permitted provinces, municipalities and autonomous regions</li>'+
-      '<li>Flying in and out to the same country does not qualify</li>'+
-      '</ul>';
-    return;
-  }
-  if(hn){
-    res.className = 'result show warn';
-    res.innerHTML = '<div class="verdict">Hainan regional visa-free — 30 days</div>'+
-      '<span class="tag">Hainan only</span>'+
-      '<p>Your country is on Hainan\'s regional visa-free list. Enter through Hainan\'s open ports and stay in <b>Hainan province</b> for up to <b>30 days</b> — tourism, business, visits, family visits, exhibitions, medical treatment or sports.</p>'+
-      '<ul><li>Not a nationwide visa-free entry — you cannot travel on to other provinces on this scheme</li>'+
-      '<li>Work, study and news reporting still need a visa</li>'+
-      '<li>Medical treatment in Hainan: stays up to 180 days at designated institutions</li></ul>'+
-      '<p style="margin-top:10px"><a href="/hainan-visa-free/">Hainan visa-free: list &amp; rules →</a></p>';
-    return;
-  }
-  res.className = 'result show no';
-  res.innerHTML = '<div class="verdict">Visa required</div>'+
-    '<p>Your country is not covered by the schemes on this page. Check with your nearest Chinese embassy — bilateral agreements and regional schemes may still apply.</p>';
-}
-
-function fillTables(){
-  document.getElementById('mutualList').textContent = MUTUAL.join(' · ');
-}
-
-function hainanNoteFor(){
-  var v = sel.value;
-  var el = document.getElementById('hainanNote');
-  if(v && HAINAN.indexOf(v) > -1 && v !== '__none__' && !/Hainan regional visa-free/.test(res.textContent||'')){
-    if(!el){ el = document.createElement('p'); el.id = 'hainanNote'; el.style.marginTop = '10px'; res.parentNode.insertBefore(el, res.nextSibling); }
-    el.innerHTML = 'Also eligible for the <a href="/hainan-visa-free/">Hainan regional visa-free scheme</a> — up to 30 days in Hainan province only. <span style="font-size:12px;color:var(--muted)">(A separate scheme from the national ones above.)</span>';
-  } else if(el){ el.remove(); }
-}
-
-buildSelect();
-fillTables();
-sel.addEventListener('change', function(){ show(); hainanNoteFor(); });
-</script>
 
 <script src="/cookie-consent.js" defer></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1ce9c33334e0475b84c29f39f9d5180b"}'></script>
