@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{head_extra}}<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ga4-id" content="{{ga4_id}}">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{canonical}}">
+<style>
+{{css}}
+</style>
+{{json_ld}}
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><a href="/">{{brand}}</a></div>
+    <nav>
+      <a href="/#checker">Check</a>
+      <a href="/#list">Country list</a>
+      <a href="/#how">How it works</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="{{main_class}}">
+{{body}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Data source:</b> {{source_line}}. Last verified: {{updated_human}}.</p>
+    <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+    <p class="disclaimer">This site is an independent informational tool and is not affiliated with any government body. Visa and entry rules can change without notice, and border officers have final authority on admission. Always verify with the National Immigration Administration or your nearest Chinese embassy before booking travel. No liability is accepted for decisions made based on this page.</p>
+  </div>
+</footer>
+
+<script src="/cookie-consent.js" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{cf_beacon_token}}"}'></script>
+</body>
+</html>
