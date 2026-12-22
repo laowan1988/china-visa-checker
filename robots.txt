@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# AI search and assistant crawlers are welcome
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Allow: /
+
 Sitemap: https://china-visa-checker.395632882.workers.dev/sitemap.xml
