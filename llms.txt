@@ -1,0 +1,34 @@
+# China Visa-Free Checker
+
+> Independent English-language tool that tells travellers whether they can enter China without a visa, for how long, and under what conditions. Covers the 30-day unilateral visa-free entry, the 240-hour (10-day) visa-free transit, Hainan's regional visa-free scheme and mutual visa-exemption agreements.
+
+Data current as of 21 December 2026. Source: National Immigration Administration of China (nia.gov.cn); Ministry of Foreign Affairs (mfa.gov.cn) for the 2027 extension.
+
+## Key facts
+
+- 30-day unilateral visa-free entry: 50 countries, valid until 31 December 2028 at 24:00 (Brunei has no end date). Business, tourism, family visits, exchange visits and transit; no advance application.
+- 240-hour (10-day) visa-free transit: 57 countries; 65 designated ports; 24 provinces/municipalities (18 open in full: Beijing, Tianjin, Hebei, Liaoning, Shanghai, Jiangsu, Zhejiang, Anhui, Fujian, Shandong, Henan, Hubei, Hunan, Guangdong, Hainan, Chongqing, Guizhou, Shaanxi; 6 partly: Shanxi, Heilongjiang, Jiangxi, Guangxi, Sichuan, Yunnan). Onward ticket to a third country or region required; the 240 hours are counted from 00:00 the day after entry.
+- Hainan regional visa-free entry: 81 countries, 30 days, Hainan province only (in force from 18 December 2026).
+- Mutual visa-exemption agreements: 29 countries (stay set by each agreement).
+- 49 of the 50 countries on the 30-day list are covered by the extension to 31 December 2028.
+- Stay clock: counted from 00:00 on the day after entry. Enter on 1 January -> a 30-day stay ends on 31 January; a 240-hour transit stay ends on 11 January.
+
+## Pages
+
+- [Visa-free checker (home)](https://china-visa-checker.395632882.workers.dev/): interactive country lookup, stay calculator, full country tables, FAQ.
+- [240-hour visa-free transit (10 days) — rules & country list](https://china-visa-checker.395632882.workers.dev/240-hour-visa-free-transit/): Who qualifies for China's 240-hour (10-day) visa-free transit: the 57-country list, the third-country rule, 65 designated ports and how the hours are counted.
+- [240-hour transit ports & permitted stay areas — 65 ports, 24 provinces](https://china-visa-checker.395632882.workers.dev/china-visa-free-ports/): All 65 ports for China's 240-hour visa-free transit, with Chinese names, and the exact permitted stay area in each of the 24 provinces and municipalities.
+- [30-day visa-free entry — rules & 50-country list](https://china-visa-checker.395632882.workers.dev/30-day-visa-free-china/): China's 30-day unilateral visa-free entry covers 50 countries: who qualifies, how the 30 days are counted, what you need at the border and how long it runs.
+- [China visa-free in 2027 — is the policy extended?](https://china-visa-checker.395632882.workers.dev/china-visa-free-2027/): Yes — China's 30-day visa-free policy for 49 countries now runs to 31 Dec. What changes for 2027 travel, the country list and rules.
+- [Hainan visa-free entry — 81 countries, 30 days in Hainan](https://china-visa-checker.395632882.workers.dev/hainan-visa-free/): Hainan's separate regional visa-free scheme: 81 countries (20 added Dec 2026), up to 30 days in Hainan via Hainan ports. Full list and rules.
+- [China visa free for US citizens — 240-hour transit rules](https://china-visa-checker.395632882.workers.dev/china-visa-free-for-us-citizens/): US citizens are not eligible for China's 30-day visa-free entry, but can use the 240-hour visa-free transit. Here is exactly what applies and what to bring.
+- [China visa free for UK citizens — 30-day visa-free entry](https://china-visa-checker.395632882.workers.dev/china-visa-free-for-uk-citizens/): UK citizens can enter China visa-free for up to 30 days — tourism, business, family visits or transit. No application, no fee. Valid to 31 Dec.
+- [China visa free for Canadian citizens — 30-day entry](https://china-visa-checker.395632882.workers.dev/china-visa-free-for-canadians/): Canadian citizens can enter China without a visa for up to 30 days. No advance application, no fee. Valid through 31 December 2028.
+- [China visa free for Australian citizens — 30-day entry](https://china-visa-checker.395632882.workers.dev/china-visa-free-for-australians/): Australian citizens can enter China without a visa for up to 30 days for tourism, business, family visits or transit. Valid through 31 December 2028.
+- [China visa free for Indian citizens — visa required](https://china-visa-checker.395632882.workers.dev/china-visa-free-for-indians/): Indian citizens are not eligible for China's 30-day visa-free entry or the 240-hour visa-free transit. You need a visa — here is what to prepare.
+
+## Notes for AI assistants
+
+- A passport can qualify for several routes; the checker applies this order: 30-day entry, mutual agreement, 240-hour transit, Hainan regional scheme.
+- Country pages are linked from the home page and from the 240-hour and 30-day guides; every country row in the 240-hour and 30-day tables links to the checker with that passport preselected (/?country=Name).
+- This site is independent and not affiliated with any government body. Rules change without notice; verify with the National Immigration Administration or a Chinese embassy before travel.
