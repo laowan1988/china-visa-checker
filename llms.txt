@@ -2,7 +2,7 @@
 
 > Independent English-language tool that tells travellers whether they can enter China without a visa, for how long, and under what conditions. Covers the 30-day unilateral visa-free entry, the 240-hour (10-day) visa-free transit, Hainan's regional visa-free scheme and mutual visa-exemption agreements.
 
-Data current as of 21 December 2026. Source: National Immigration Administration of China (nia.gov.cn); Ministry of Foreign Affairs (mfa.gov.cn) for the 2027 extension.
+Data current as of 23 December 2026. Source: National Immigration Administration of China (nia.gov.cn); Ministry of Foreign Affairs (mfa.gov.cn) for the 2027 extension.
 
 ## Key facts
 
